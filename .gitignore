@@ -1,0 +1,16 @@
+# ROS 2 colcon build artifacts
+build/
+install/
+log/
+
+# VS Code C/C++ IntelliSense cache & lock files
+.vscode/*.db
+.vscode/*.db-*
+.vscode/*.db.lock
+.vscode/ipch/
+
+# Python / CMake / Editor temp files
+__pycache__/
+*.pyc
+*~
+*.swp
