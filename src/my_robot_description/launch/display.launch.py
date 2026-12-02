@@ -15,7 +15,7 @@ def generate_launch_description():
     rviz_path = os.path.join(
         get_package_share_directory('my_robot_description'), 
         'rviz', 
-        'my_robot.rviz')
+        'robot.rviz')
     state_publisher_node = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
@@ -24,11 +24,12 @@ def generate_launch_description():
     )
 
     joint_state_publisher_node = Node(
-        package='joint_state_publisher',
-        executable='joint_state_publisher',
+        package='joint_state_publisher_gui',
+        executable='joint_state_publisher_gui',
         name='joint_state_publisher',
         output='screen',
-        parameters=[{'use_gui': True}]
+        parameters=[{'use_gui': True}, 
+                    {'robot_description': robot_description}]
     )
     rviz_node = Node(
         package='rviz2',
