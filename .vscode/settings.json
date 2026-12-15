@@ -1,83 +1,97 @@
 {
-  "cmake.sourceDirectory": "/home/ysl/ros2_control/src/my_robot_description",
-  "workbench.sideBar.location": "left",
-  "cssrem.rootFontSize": 80,
-  "git.ignoreWindowsGit27Warning": true,
-  "eslint.codeAction.showDocumentation": {
-    "enable": true
-  },
-  //改变注释颜色
-  // "editor.tokenColorCustomizations": {
-  //   "comments": "#ff4f81" // 注释
-  // },
-
-  //导入文件时是否携带文件的扩展名
-  "path-autocomplete.extensionOnlmport": true,
-  //配置@的路径提示
-  "path-autocomplete.pathMappings": {
-    "@": "${folder}/src"
-  },
-  //配置eslint
-  "eslint.validate": ["javascript", "javascriptreact", "html", "vue"],
-  // "eslint.run": "onSave",
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit"
-  },
-  "editor.mouseWheelZoom": true,
-  "editor.minimap.renderCharacters": false,
-  "debug.javascript.defaultRuntimeExecutable": {
-    "pwa-node": "node"
-  },
-  "open-in-browser.default": "{\"open-in-browser.default\":\"Chrome\"}",
-  "files.associations": {
-    "*.cjson": "jsonc",
-    "*.wxss": "css",
-    "*.wxs": "javascript"
-  },
-  "emmet.includeLanguages": {
-    "wxml": "html"
-  },
-  "minapp-vscode.disableAutoConfig": true,
-  "[python]": {
-    "editor.formatOnType": true
-  },
-  "editor.detectIndentation": false,
-  "explorer.compactFolders": false,
-  // html使用prettier格式化
-  "[html]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[vue]": {
-    // "editor.defaultFormatter": "Vue.volar"
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  // json使用prettier格式化
-  "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[jsonc]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "editor.tabSize": 2,
-  "[scss]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "px2rem.rootFontSize": 64,
-  "px2rem.autoRemovePrefixZero": false,
-  "editor.formatOnSave": true,
-  "ROS2.distro": "humble",
-  "python.autoComplete.extraPaths": [
-    "/opt/ros/humble/lib/python3.10/site-packages",
-    "/opt/ros/humble/local/lib/python3.10/dist-packages"
-  ],
-  "python.analysis.extraPaths": [
-    "/opt/ros/humble/lib/python3.10/site-packages",
-    "/opt/ros/humble/local/lib/python3.10/dist-packages"
-  ] // 保存时自动规范代码
+    // ===== 工作区相关（建议移到项目 .vscode/settings.json） =====
+    "cmake.sourceDirectory": "/home/ysl/stage01_ws/src/stage07_planning",
+    "ROS2.distro": "humble",
+    // ===== 编辑器通用 =====
+    "workbench.sideBar.location": "left",
+    "editor.mouseWheelZoom": true,
+    "editor.minimap.renderCharacters": false,
+    "editor.detectIndentation": false,
+    "editor.formatOnSave": true,
+    "explorer.compactFolders": false,
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    // ===== Git =====
+    "git.ignoreWindowsGit27Warning": true,
+    // ===== 文件关联 =====
+    "files.associations": {
+        "*.cjson": "jsonc",
+        "*.wxss": "css",
+        "*.wxs": "javascript",
+        ".clang-format": "yaml"
+    },
+    // ===== 注释颜色（可选，取消注释启用） =====
+    "editor.tokenColorCustomizations": {
+        "comments": "#10a0e9"
+    },
+    // ===== Path Autocomplete =====
+    "path-autocomplete.extensionOnImport": true,
+    "path-autocomplete.pathMappings": {
+        "@": "${folder}/src"
+    },
+    // ===== ESLint =====
+    "eslint.codeAction.showDocumentation": {
+        "enable": true
+    },
+    "eslint.validate": [
+        "javascript",
+        "javascriptreact",
+        "html",
+        "vue"
+    ],
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    // ===== JavaScript / Node =====
+    "debug.javascript.defaultRuntimeExecutable": {
+        "pwa-node": "node"
+    },
+    // ===== 浏览器 / 小程序 / 前端扩展 =====
+    "open-in-browser.default": "Chrome",
+    "emmet.includeLanguages": {
+        "wxml": "html"
+    },
+    "minapp-vscode.disableAutoConfig": true,
+    "cssrem.rootFontSize": 80,
+    "px2rem.rootFontSize": 64,
+    "px2rem.autoRemovePrefixZero": false,
+    // ===== Python =====
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+        // 可选：安装 Ruff 或 isort 扩展后，保存时自动整理 import
+        // "editor.codeActionsOnSave": {
+        //     "source.organizeImports": "explicit"
+        // }
+    },
+    // 行宽：如果项目根目录有 pyproject.toml，请删除此行，改由 pyproject.toml 控制
+    "black-formatter.args": [
+        "--line-length",
+        "120"
+    ],
+    "python.autoComplete.extraPaths": [
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.autoImportCompletions": true,
+    // ===== C/C++ =====
+    "[c]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+    },
+    "[cpp]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+    },
+    "C_Cpp.formatting": "clangFormat",
+    // 内联 Clang-Format 风格：struct/class/enum/union 的大括号另起一行，
+    // 函数、if、for、namespace 的大括号保持同行。
+    "C_Cpp.clang_format_style": "{ BasedOnStyle: Google, IndentWidth: 4, TabWidth: 4, UseTab: Never, ColumnLimit: 120, PointerAlignment: Left, DerivePointerAlignment: false, BreakBeforeBraces: Custom, BraceWrapping: { AfterStruct: true, AfterClass: true, AfterEnum: true, AfterUnion: true, AfterNamespace: false, AfterFunction: false, AfterControlStatement: false, BeforeElse: false, BeforeCatch: false } }"
 }
