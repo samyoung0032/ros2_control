@@ -1,9 +1,17 @@
 <library path="my_robot_hardware">
-    <class name="mobile_base_hardware/MobileBaseHardwareInterface"
-        type="mobile_base_hardware::MobileBaseHardwareInterface"
+    <class name="mobile_base_interface/MobileBaseInterface"
+        type="mobile_base_interface::MobileBaseInterface"
         base_class_type="hardware_interface::SystemInterface">
         <description>
             Hardware interface for  a mobile base with 2 Dynamixel motors
+        </description>
+    </class>
+
+    <class name="arm_hardware/ArmHardwareInterface"
+        type="arm_hardware::ArmHardwareInterface"
+        base_class_type="hardware_interface::SystemInterface">
+        <description>
+            Hardware interface for  a arm base with 2 joints;
         </description>
     </class>
 </library>

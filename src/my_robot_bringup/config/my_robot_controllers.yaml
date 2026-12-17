@@ -4,10 +4,15 @@ controller_manager:
 
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
-      
+
     diff_drive_controller:
       type: diff_drive_controller/DiffDriveController
 
+    arm_joint_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    my_arm_controller:
+      type: my_controllers/MyController
 
 diff_drive_controller:
   ros__parameters:
@@ -32,3 +37,14 @@ diff_drive_controller:
 
     angular.z.max_velocity: 1.0
     angular.z.min_velocity: -1.0
+
+arm_joint_controller:
+  ros__parameters:
+    joints: ["arm_joint1", "arm_joint2"]
+    interface_name: "position"
+
+my_arm_controller:
+  ros__parameters:
+    joints: ["arm_joint1", "arm_joint2"]
+    interface_name: "position"
+    coefficient: 0.05

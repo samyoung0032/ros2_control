@@ -19,6 +19,11 @@ add_library(
     ${PROJECT_NAME}
     SHARED
     src/mobile_base_hardware_interface.cpp
+    src/arm_hardware_interface.cpp
+)
+
+target_link_libraries(${PROJECT_NAME}
+    ${dynamixel_sdk_LIBRARIES}
 )
 ament_target_dependencies(
     ${PROJECT_NAME}
@@ -26,7 +31,6 @@ ament_target_dependencies(
     rclcpp_lifecycle
     hardware_interface
     pluginlib
-    dynamixel_sdk
 )
 pluginlib_export_plugin_description_file(hardware_interface my_robot_hardware_interface.xml)
 

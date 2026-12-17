@@ -8,7 +8,8 @@
                 "/usr/include/ignition/**",
                 "/usr/include/**",
                 "/usr/local/include/**",
-                "/home/ysl/ros2_control/src/my_robot_hardware/include/**"
+                "/home/ysl/ros2_control/src/my_robot_hardware/include/**",
+                "/home/ysl/ros2_control/src/my_robot_controllers/include/**"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/gcc",

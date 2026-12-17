@@ -18,7 +18,8 @@
         "*.cjson": "jsonc",
         "*.wxss": "css",
         "*.wxs": "javascript",
-        ".clang-format": "yaml"
+        ".clang-format": "yaml",
+        "*.xacro": "xml"
     },
     // ===== 注释颜色（可选，取消注释启用） =====
     "editor.tokenColorCustomizations": {
@@ -93,5 +94,6 @@
     "C_Cpp.formatting": "clangFormat",
     // 内联 Clang-Format 风格：struct/class/enum/union 的大括号另起一行，
     // 函数、if、for、namespace 的大括号保持同行。
-    "C_Cpp.clang_format_style": "{ BasedOnStyle: Google, IndentWidth: 4, TabWidth: 4, UseTab: Never, ColumnLimit: 120, PointerAlignment: Left, DerivePointerAlignment: false, BreakBeforeBraces: Custom, BraceWrapping: { AfterStruct: true, AfterClass: true, AfterEnum: true, AfterUnion: true, AfterNamespace: false, AfterFunction: false, AfterControlStatement: false, BeforeElse: false, BeforeCatch: false } }"
+    "C_Cpp.clang_format_style": "{ BasedOnStyle: Google, IndentWidth: 4, TabWidth: 4, UseTab: Never, ColumnLimit: 120, PointerAlignment: Left, DerivePointerAlignment: false, BreakBeforeBraces: Custom, BraceWrapping: { AfterStruct: true, AfterClass: true, AfterEnum: true, AfterUnion: true, AfterNamespace: false, AfterFunction: false, AfterControlStatement: false, BeforeElse: false, BeforeCatch: false } }",
+    "C_Cpp.errorSquiggles": "disabled"
 }

@@ -1,18 +1,18 @@
-#ifndef MOBILE_BASE_HARDWARE_INTERFACE_HPP
-#define MOBILE_BASE_HARDWARE_INTERFACE_HPP
+#pragma once
 
-#include <hardware_interface/system_interface.hpp>
+#include "hardware_interface/hardware_info.hpp"
+#include "hardware_interface/system_interface.hpp"
+#include "rclcpp/time.hpp"
+#include "rclcpp_lifecycle/state.hpp"
+#include "xl330_driver.hpp"
 
-#include "my_robot_hardware/xl330_driver.hpp"
+namespace mobile_base_interface {
 
-namespace mobile_base_hardware {
-// MobileBaseHardwareInterface
-class MobileBaseHardwareInterface : public hardware_interface::SystemInterface
+class MobileBaseInterface : public hardware_interface::SystemInterface
 {
    public:
-    // SystemInterface methods 实现on_init
-    // hardware_interface::CallbackReturn on_init(
-    // const hardware_interface::HardwareComponentInterfaceParams& params) override;
+    // SystemInterface methods - 必须实现on_init
+    hardware_interface::CallbackReturn on_init(const hardware_interface::HardwareInfo& info) override;
 
     // Lifecycle methods
     hardware_interface::CallbackReturn on_configure(const rclcpp_lifecycle::State& pre) override;
@@ -23,12 +23,22 @@ class MobileBaseHardwareInterface : public hardware_interface::SystemInterface
     hardware_interface::return_type read(const rclcpp::Time& time, const rclcpp::Duration& period) override;
     hardware_interface::return_type write(const rclcpp::Time& time, const rclcpp::Duration& period) override;
 
+    // export interface methods
+    std::vector<hardware_interface::StateInterface> export_state_interfaces() override;
+    std::vector<hardware_interface::CommandInterface> export_command_interfaces() override;
+
    private:
     std::shared_ptr<XL330Driver> xl330_driver_;
-    int left_motor_id_;
-    int right_motor_id_;
-    std::string port_;
-};
 
-}  // namespace mobile_base_hardware
-#endif  // MOBILE_BASE_HARDWARE_INTERFACE_HPP
+    int xl330_id_;
+    std::string xl330_port_name_;
+    // 状态和指令变量 - 双电机分别定义
+    double hw_states_position_right_;
+    double hw_states_velocity_right_;
+    double hw_commands_velocity_right_;
+
+    double hw_states_position_left_;
+    double hw_states_velocity_left_;
+    double hw_commands_velocity_left_;
+};
+}  // namespace mobile_base_interface

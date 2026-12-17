@@ -7,10 +7,10 @@ from ament_index_python.packages import get_package_share_directory
 def generate_launch_description():
     my_robot_description = get_package_share_directory('my_robot_description')
     my_robot_bringup = get_package_share_directory('my_robot_bringup')
-    
+
     robot_description_path = os.path.join(
-        my_robot_description, 
-        'urdf', 
+        my_robot_description,
+        'urdf',
         'my_robot.urdf.xacro')
     robot_description = xacro.process_file(robot_description_path).toxml()
 
@@ -37,7 +37,7 @@ def generate_launch_description():
         executable='ros2_control_node',
         parameters=[{'robot_description': robot_description}, controller_config_path],
         output='screen',
-        
+
     )
     joint_state_spawner = Node(
         package="controller_manager",
@@ -59,6 +59,26 @@ def generate_launch_description():
         ],
         output='screen',
     )
+    arm_controller_spawner = Node(
+            package="controller_manager",
+            executable="spawner",
+            arguments=[
+                "arm_joint_controller",
+                "--controller-manager", "/controller_manager",
+                "--controller-manager-timeout", "60",
+            ],
+            output='screen',
+        )
+    my_controller_spawner = Node(
+            package="controller_manager",
+            executable="spawner",
+            arguments=[
+                "my_arm_controller",
+                "--controller-manager", "/controller_manager",
+                "--controller-manager-timeout", "60",
+            ],
+            output='screen',
+        )
     rviz_node = Node(
         package='rviz2',
         executable='rviz2',
@@ -72,4 +92,6 @@ def generate_launch_description():
         joint_state_spawner,
         driver_controller_spawner,
         rviz_node,
+        arm_controller_spawner,
+        my_controller_spawner
         ])
